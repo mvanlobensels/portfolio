@@ -4,17 +4,16 @@
   var COMMANDS = [
     { name: 'about',      desc: 'Who I am and what I do' },
     { name: 'projects',       desc: 'Selected projects' },
-    { name: 'experience', desc: 'Where I have worked and studied' },
-    { name: 'skills',     desc: 'Languages, tools and focus areas' },
-    { name: 'now',        desc: 'What I am working on right now' },
+    // { name: 'work', desc: 'Where I have worked and studied' },
+    // { name: 'skills',     desc: 'Languages, tools and focus areas' },
+    // { name: 'now',        desc: 'What I am working on right now' },
     { name: 'contact',    desc: 'How to reach me' },
     // { name: 'linkedin',   desc: 'Find me on LinkedIn' },
     // { name: 'github',     desc: 'See my code on GitHub' },
     { name: 'cv',         desc: 'Download my CV' },
     { name: 'help',       desc: 'Show all available commands' }
   ];
-//   var ALIASES = { ls: 'help', '?': 'help', work: 'projects', portfolio: 'projects', resume: 'cv', email: 'contact', whoami: 'about', cls: 'clear' };
-var ALIASES = {ls: 'help'};
+  var ALIASES = { ls: 'help', '?': 'help', portfolio: 'projects', cv: 'resume', email: 'contact', whoami: 'about', cls: 'clear' };
   var ALL_NAMES = COMMANDS.map(function (c) { return c.name; }).concat(['clear']);
 
   var output = document.getElementById('output');
@@ -155,6 +154,40 @@ var ALIASES = {ls: 'help'};
 
   document.getElementById('intro-commands').appendChild(commandList());
   typeIntro();
+  loadCitations();
+
+  // Live citation counts. Put <span data-cite-doi="THE-DOI">27</span> anywhere in index.html
+  // (also inside a <template>). On page load the count is fetched from OpenAlex and replaces
+  // the number in the HTML, which is only shown if the request fails.
+  function loadCitations() {
+    function targets() {
+      var found = Array.prototype.slice.call(document.querySelectorAll('[data-cite-doi]'));
+      Array.prototype.forEach.call(document.querySelectorAll('template'), function (t) {
+        found = found.concat(Array.prototype.slice.call(t.content.querySelectorAll('[data-cite-doi]')));
+      });
+      return found;
+    }
+
+    var dois = [];
+    targets().forEach(function (e) {
+      var doi = e.getAttribute('data-cite-doi');
+      if (dois.indexOf(doi) < 0) dois.push(doi);
+    });
+
+    dois.forEach(function (doi) {
+      fetch('https://api.openalex.org/works/doi:' + doi + '?select=cited_by_count')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var live = data && data.cited_by_count;
+          if (typeof live !== 'number') return;
+          // Update the templates (for future output) and any copies already on screen.
+          targets().forEach(function (e) {
+            if (e.getAttribute('data-cite-doi') === doi) e.textContent = String(live);
+          });
+        })
+        .catch(function () { /* offline or blocked: keep the number from the HTML */ });
+    });
+  }
 
   // Types out the intro when the page loads. Command output after that appears instantly.
   // Any key press or click skips to the end.
