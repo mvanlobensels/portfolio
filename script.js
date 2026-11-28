@@ -13,7 +13,7 @@
     { name: 'cv',         desc: 'Download my CV' },
     { name: 'help',       desc: 'Show all available commands' }
   ];
-  var ALIASES = { ls: 'help', '?': 'help', portfolio: 'projects', cv: 'resume', email: 'contact', whoami: 'about', cls: 'clear' };
+  var ALIASES = { ls: 'help', '?': 'help', portfolio: 'projects', resume: 'cv', email: 'contact', whoami: 'about', cls: 'clear' };
   var ALL_NAMES = COMMANDS.map(function (c) { return c.name; }).concat(['clear']);
 
   var output = document.getElementById('output');
