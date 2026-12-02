@@ -1,3 +1,15 @@
+  /* OpenMono (SIL OFL 1.1, see fonts/OFL.txt) from github.com/anomalyco/openmono */
+  @font-face {
+    font-family: "OpenMono";
+    src: url("fonts/OpenMono-Regular.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "OpenMono";
+    src: url("fonts/OpenMono-Bold.woff2") format("woff2");
+    font-weight: 600 700; font-style: normal; font-display: swap;
+  }
+
   :root {
     --bg: #000000;
     --text: #ffffff;    /* main text; try #e6e6e6 for a softer white */
@@ -10,7 +22,7 @@
   html, body { background: var(--bg); }
   body {
     color: var(--text);
-    font-family: Menlo, Monaco, "Courier New", Courier, ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+    font-family: "OpenMono", Menlo, Monaco, "Courier New", Courier, ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
     font-size: 15px;
     overflow-x: hidden;
   }
